@@ -6,7 +6,11 @@ carries the note "English gloss: machine translation, not source text" and the
 model that produced it. It is derived from KuaiRec and is written under the
 ignored data/ folder; it is not committed.
 
-    python scripts/build_kuairec_gloss.py --provider openai --model gpt-5-mini
+Warning: paid model calls, capped by --budget-usd (default US$3) and by --max-calls (default 30 for a paid
+provider, with a notice). A full build needs more calls than 30; it stops cleanly at the cap, keeps what was
+translated and resumes on the next run.
+
+    python scripts/build_kuairec_gloss.py --provider openai --model gpt-5-mini --max-calls 30
 
 Every call goes through the budget reservation of feedctrl.llm_providers (re-checked before a retry);
 a failed call is booked with an unknown actual cost, never as 0. A resume only continues a file made by
@@ -46,7 +50,8 @@ def resume_strings(done: dict, provider: str, model: str) -> dict:
     return dict(done.get("strings", {}))
 
 
-def main(argv=None) -> int:
+def parse_args(argv=None):
+    from scripts.run_app import default_cap
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--data", default="data/processed.json")
     ap.add_argument("--captions", default="data/raw/kuairec_caption_category.csv")
@@ -55,8 +60,18 @@ def main(argv=None) -> int:
     ap.add_argument("--model", default="gpt-5-mini")
     ap.add_argument("--batch", type=int, default=60)
     ap.add_argument("--budget-usd", type=float, default=3.0)
+    ap.add_argument("--max-calls", type=int, default=None, help="no model call starts after this many (default 30 with OpenAI or Anthropic API)")
     args = ap.parse_args(argv)
-    kind = (args.provider or "").strip().lower()
+    args.provider = (args.provider or "").strip().lower()
+    args.cap_notice = default_cap(args)
+    return args
+
+
+def main(argv=None) -> int:
+    args = parse_args(argv)
+    if args.cap_notice:
+        print(args.cap_notice, flush=True)
+    kind = args.provider
     rows, provenance = read_caption_table(ROOT / args.captions)
     catalog = build_catalog(json.loads((ROOT / args.data).read_text(encoding="utf-8")), rows)
     out_path = ROOT / args.output
@@ -68,7 +83,7 @@ def main(argv=None) -> int:
     todo = sorted(t for t in wanted if t not in strings)
     print(f"{len(wanted)} distinct strings, {len(todo)} to translate", flush=True)
     provider = build_provider(kind, model=args.model, effort="low")
-    ledger = Ledger(budget_usd=args.budget_usd)
+    ledger = Ledger(budget_usd=args.budget_usd, max_calls=args.max_calls)
     batches = [todo[i:i + args.batch] for i in range(0, len(todo), args.batch)]
 
     def run(batch):

@@ -78,7 +78,9 @@ def main() -> int:
     paths = [output / f"seed_{s}" / "request_metrics.csv" for s in args.seeds]
     rows = load_metric_rows(paths)
     combined = analyze_rows(rows, n_bootstrap=args.bootstrap)
-    combined.update({"input_files": [str(p) for p in paths], "seed_statuses": statuses,
+    root = Path(__file__).resolve().parents[1]
+    rel = lambda p: Path(p).resolve().relative_to(root).as_posix() if Path(p).resolve().is_relative_to(root) else Path(p).name
+    combined.update({"input_files": [rel(p) for p in paths], "seed_statuses": statuses,
                      "backend": args.backend, "wall_seconds": time.monotonic() - start})
     combined["seed_descriptive"] = {str(s): json.loads((output / f"seed_{s}" / "summary.json").read_text(encoding="utf-8"))["descriptive"] for s in args.seeds}
     hashes = {(r["seed"], r["request_id"], r["condition"]): r["ranking_sha256"] for r in rows}

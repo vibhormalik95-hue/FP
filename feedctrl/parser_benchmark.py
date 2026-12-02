@@ -6,7 +6,7 @@ import math
 from pathlib import Path
 import time
 from .controls import (parse_control, ollama_provenance, ParserOperationalError,
-                       CONTROL_PROMPT, PROFILE_PROMPT, PROMPT_VERSION)
+                       CONTROL_PROMPT, PROMPT_VERSION)
 
 
 def _wilson(successes: int,total: int) -> list[float] | None:

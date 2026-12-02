@@ -112,7 +112,7 @@ def main(argv=None):
         print("The KuaiRec assets are present and verified.")
         if fetch_english(args):
             return 1
-        print("Done. Start the app with run-app.cmd.")
+        print("Done. Start the app without a model: .venv\\Scripts\\python.exe scripts\\run_app.py (Windows) or .venv/bin/python scripts/run_app.py (Linux/macOS), then open http://127.0.0.1:8995/.")
         return 0
     if args.archive:
         blob = Path(args.archive).read_bytes()
@@ -156,7 +156,7 @@ def main(argv=None):
     if kept:
         print(f"{kept} file(s) differ from the published assets or could not be fetched. Rerun (with --force to replace).")
         return 1
-    print("Done. KuaiRec assets are CC BY-SA 4.0: see notices/KUAIREC-ASSETS-ATTRIBUTION.md. Start the app with run-app.cmd.")
+    print("Done. KuaiRec assets are CC BY-SA 4.0: see notices/KUAIREC-ASSETS-ATTRIBUTION.md. Start the app without a model: .venv\\Scripts\\python.exe scripts\\run_app.py (Windows) or .venv/bin/python scripts/run_app.py (Linux/macOS), then open http://127.0.0.1:8995/.")
     return 0
 
 

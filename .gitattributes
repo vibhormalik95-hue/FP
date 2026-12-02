@@ -1,20 +1,11 @@
-# Preserve byte hashes for the saved model-reference E2 evidence and sources.
-/docs/ai-reference-e2-evidence/** -text whitespace=cr-at-eol
-/docs/ai-reference-e2-* -text whitespace=cr-at-eol
-/presentation-bcit/ai-reference-main.tex -text whitespace=cr-at-eol
-/scripts/ai_e2_* -text whitespace=cr-at-eol
-/scripts/audit_ai_e2.py -text whitespace=cr-at-eol
-/scripts/publish_ai_e2_evidence.py -text whitespace=cr-at-eol
-/scripts/test_ai_e2_boundary.py -text whitespace=cr-at-eol
+# Text files are stored with LF; Windows launchers keep CRLF in the working copy.
+* text=auto eol=lf
+*.cmd text eol=crlf
+# Byte-exact files: the frozen study is checked by SHA-256 (study/FROZEN-SHA256.txt), the built page is compared
+# with a fresh build. No line-ending conversion.
+/study/** -text
 /web/dist/** -text
-/deliverables/** -text
-/docs/evidence/** -text
-# Scenario inputs are identified by SHA-256 in their manifests.
-/tools/hosted_validation/inputs/** -text
-/tools/hosted_validation_current/inputs/** -text
-# The source fingerprint counts scenario files as bytes on disk.
-/scenarios/** -text
 *.png binary
 *.pdf binary
-*.docx binary
 *.zip binary
+*.pt binary

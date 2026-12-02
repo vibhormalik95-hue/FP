@@ -1,0 +1,72 @@
+{
+ "note": "Four frozen study files are published as redacted copies. Each listed substitution replaced every occurrence of a personal or machine detail with the placeholder shown; all other bytes are unchanged. study/FROZEN-SHA256.txt still lists the original hashes; the originals are kept privately by the author.",
+ "files": {
+  "study/e2/evidence/audit/local-terminal-receipt.json": {
+   "original_sha256": "9af9b1229a4f54c470bfb7544d50cd08779184e066e67e3269ed4d7fd14020b3",
+   "original_bytes": 9752,
+   "public_sha256": "4646fa50df1c7b11e62d7f64451d216ad0236c17a107923c36d4fc13ebc97bb6",
+   "public_bytes": 9756,
+   "substitutions": [
+    {
+     "replaced": "computer name",
+     "placeholder": "\"<COMPUTER>\"",
+     "occurrences": 1
+    },
+    {
+     "replaced": "local account name",
+     "placeholder": "\"<USER>\"",
+     "occurrences": 1
+    }
+   ]
+  },
+  "study/e2/evidence/protocol/protocol-freeze.json": {
+   "original_sha256": "87a2b93007ee0298e4613f0dccb34f37b360b10e3e2bb4572f4d1b66c561b2b0",
+   "original_bytes": 5409,
+   "public_sha256": "b25c17a0a3de6aa6637f0c24af4b5af4df10cd71d85162798446018c733f23d8",
+   "public_bytes": 5419,
+   "substitutions": [
+    {
+     "replaced": "computer name",
+     "placeholder": "\"<COMPUTER>\"",
+     "occurrences": 1
+    },
+    {
+     "replaced": "supervisor's name",
+     "placeholder": "<SUPERVISOR>",
+     "occurrences": 1
+    }
+   ]
+  },
+  "study/protocols/ai-reference-e2-protocol-2026-10-14.md": {
+   "original_sha256": "b026eb39adfe590f699088d790d83b1b04b2556dffe03dfaddfb21681e341d10",
+   "original_bytes": 18879,
+   "public_sha256": "8a2d8ea9f3a8d590e8f1039c6dfcacbfea4ef2996cfedac71d7796a7514f464c",
+   "public_bytes": 18883,
+   "substitutions": [
+    {
+     "replaced": "supervisor's name",
+     "placeholder": "<SUPERVISOR>",
+     "occurrences": 1
+    },
+    {
+     "replaced": "home-directory prefix",
+     "placeholder": "<USER_HOME>",
+     "occurrences": 1
+    }
+   ]
+  },
+  "study/e3/eval-set/README.md": {
+   "original_sha256": "f81c7ec69cb6efd78224f8218c600e8dab1cdef5d07cc4b017672dbc2650f70d",
+   "original_bytes": 9847,
+   "public_sha256": "bcade9dc0b91423d80b7346bbbfb2d6dad22b7d47c6d40744c97253b889ef32c",
+   "public_bytes": 9844,
+   "substitutions": [
+    {
+     "replaced": "home-directory prefix",
+     "placeholder": "<USER_HOME>",
+     "occurrences": 1
+    }
+   ]
+  }
+ }
+}

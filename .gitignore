@@ -6,10 +6,10 @@ web/node_modules/
 /node_modules/
 /package-lock.json
 /runs/
+/runtime/
 data/raw/
 *.log
-!/docs/ai-reference-e2-evidence/audit/inference-worker-terminal.log
-!/docs/ai-reference-e2-evidence/audit/scoring-terminal.log
+!/study/e2/evidence/audit/*.log
 *.aux
 *.bbl
 *.blg
@@ -30,3 +30,22 @@ outgoing/
 # Private KuaiRec data, checkpoints and local result runs (never commit).
 /data/
 /results/
+
+# Recordings and audio are never committed.
+*.mp4
+*.mov
+*.webm
+*.mkv
+*.avi
+*.wav
+*.mp3
+*.m4a
+*.flac
+*.ogg
+
+# LaTeX/Beamer by-products.
+*.nav
+*.snm
+*.toc
+*.out
+*.vrb

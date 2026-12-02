@@ -1,8 +1,0 @@
-- 2026-11-14T20:07:29Z request 1: check said 'OK: the app would accept this answer file as a transport reply'; delivered unchanged with deliver (request written 20:07:01Z, answer file 20:07:17Z).
-- 2026-11-14T20:08:54Z request 2: check said 'OK: the app would accept this answer file as a transport reply'; delivered unchanged with deliver (request written 20:08:30Z, answer file 20:08:46Z).
-- 2026-11-14T20:10:11Z request 3: check said 'OK: the app would accept this answer file as a transport reply'; delivered unchanged with deliver (request written 20:09:51Z, answer file 20:10:03Z; reply status ambiguous).
-- 2026-11-14T20:10:36Z request 4: check said 'OK: the app would accept this answer file as a transport reply'; delivered unchanged with deliver (request written 20:10:18Z, answer file 20:10:29Z; reply status unsupported).
-- 2026-11-14T20:11:05Z request 5: check said 'OK: the app would accept this answer file as a transport reply'; delivered unchanged with deliver (request written 20:10:48Z, answer file 20:10:57Z; reply status no_match).
-- 2026-11-14T20:11:34Z request 6: check said 'OK: the app would accept this answer file as a transport reply'; delivered unchanged with deliver (request written 20:11:17Z, answer file 20:11:27Z; description action call).
-- 2026-11-14T20:11:57Z request 7: check said 'OK: the app would accept this answer file as a transport reply'; delivered unchanged with deliver (request written 20:11:35Z, answer file 20:11:46Z; description evidence call).
-- 2026-11-14T20:13:21Z request 8: check said 'OK: the app would accept this answer file as a transport reply'; delivered unchanged with deliver (request written 20:12:59Z, answer file 20:13:11Z; fictional draft call).

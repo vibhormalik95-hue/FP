@@ -1,3 +1,0 @@
-- 2026-11-14T20:07:38Z request 1: check said 'OK: the app would accept this answer file as a transport reply' (exit 0); delivered unchanged with relay_tools deliver. Request file written 20:07:03Z, answer file written 20:07:27Z.
-- 2026-11-14T20:08:40Z request 2: check said 'OK: the app would accept this answer file as a transport reply' (exit 0); delivered unchanged with relay_tools deliver. Request file written 20:08:16Z, answer file written 20:08:30Z.
-- 2026-11-14T20:09:07Z request 3: check said 'OK: the app would accept this answer file as a transport reply' (exit 0); delivered unchanged with relay_tools deliver. Request file written 20:08:41Z, answer file written 20:08:56Z.

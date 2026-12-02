@@ -1,0 +1,20 @@
+{
+  "cases": 40,
+  "ranking_cases": 26,
+  "users": 200,
+  "exact_indirect": "19/20",
+  "abstention": "14/14",
+  "member_f1": 0.9367195767195767,
+  "member_precision": 1.0,
+  "member_recall": 0.885863697705803,
+  "tcp10": 0.5368125,
+  "tcer10": 0.0,
+  "hr1": 0.0040384615384615385,
+  "ndcg10": 0.014112267849316193,
+  "hr1_difference": -0.0009615384615384616,
+  "hr1_ci_lower": -0.0025,
+  "hr1_relative_margin": -0.0005,
+  "hr1_relative_noninferiority": false,
+  "hr1_absolute_noninferiority": true,
+  "ndcg10_difference": -0.010048724320556713
+}

@@ -90,21 +90,6 @@ def read_english_layer(path: str | Path) -> tuple[dict[int, dict], dict]:
                   "label": ENGLISH_LABEL, "version": data.get("version"), "source": data.get("source", {})}
 
 
-def write_english_csv(rows: dict[int, dict], path: str | Path) -> Path:
-    """Write the English layer in the caption-table CSV format, for the study view's topic index."""
-    path = Path(path)
-    with path.open("w", encoding="utf-8", newline="") as handle:
-        writer = csv.writer(handle, lineterminator="\n")
-        writer.writerow(CAPTION_COLUMNS)
-        for item_id in sorted(rows):
-            row = rows[item_id]
-            tags = row.get("topic_tag") or []
-            writer.writerow([item_id, row.get("manual_cover_text", ""), row.get("caption", ""),
-                             "[" + ",".join(tags) + "]" if tags else "[]",
-                             *(row.get(level, "") for level in CATEGORY_LEVELS)])
-    return path
-
-
 def item_record(item_id: int, feature_ids: list[str], row: dict | None) -> dict:
     row = row or {}
     clean = lambda key: "" if row.get(key, "") in MISSING else row.get(key, "")
@@ -133,46 +118,3 @@ def build_catalog(processed: dict, caption_rows: dict[int, dict], gloss: dict | 
         catalog[item_id] = record
     return catalog
 
-
-def label_vocabulary(catalog: dict[int, dict], gloss: dict | None = None) -> list[dict]:
-    """Every existing label with its item count: feature IDs, KuaiRec category names and topic tags.
-
-    ``term_id`` is ``feature:<id>``, ``category:<name>`` or ``tag:<name>``. Names are copied
-    unchanged from the rows the catalogue was built from: the English machine translation when
-    those rows come from the English text layer (``read_english_layer``, what the app loads), the
-    original Chinese only when they come from the official caption table. This function does not
-    translate or check the language. An English gloss, when present, is labelled machine translation.
-    """
-    counts: dict[tuple[str, str], int] = {}
-    for record in catalog.values():
-        for value in record["feature_ids"]:
-            counts[("feature", value)] = counts.get(("feature", value), 0) + 1
-        for value in record["kuairec_categories"]:
-            counts[("category", value)] = counts.get(("category", value), 0) + 1
-        for value in record["tags"]:
-            counts[("tag", value)] = counts.get(("tag", value), 0) + 1
-    labels = (gloss or {}).get("labels", {})
-    terms = []
-    for (kind, value), count in sorted(counts.items()):
-        term = {"term_id": f"{kind}:{value}", "kind": kind, "value": value, "item_count": count}
-        if kind != "feature" and value in labels:
-            term["gloss_en"] = labels[value]
-        terms.append(term)
-    return terms
-
-
-def term_members(catalog: dict[int, dict], term_id: str) -> set[int]:
-    kind, _, value = term_id.partition(":")
-    field = {"feature": "feature_ids", "category": "kuairec_categories", "tag": "tags"}.get(kind)
-    if field is None or not value:
-        raise ValueError(f"Unknown label {term_id!r}")
-    return {item_id for item_id, record in catalog.items() if value in record[field]}
-
-
-def load_gloss(path: str | Path | None) -> dict | None:
-    if not path or not Path(path).is_file():
-        return None
-    data = json.loads(Path(path).read_text(encoding="utf-8"))
-    if data.get("note") != GLOSS_NOTE:
-        raise ValueError("Gloss file must carry the machine-translation note")
-    return data

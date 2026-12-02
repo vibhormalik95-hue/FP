@@ -13,7 +13,6 @@ import random
 import urllib.request
 import zipfile
 from collections import defaultdict
-from datetime import datetime, timezone
 from pathlib import Path
 
 DATA_URL = 'https://zenodo.org/records/18164998/files/KuaiRec.zip'

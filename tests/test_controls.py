@@ -1,7 +1,5 @@
 import json
-import math
 from pathlib import Path
-import tempfile
 import unittest
 from unittest.mock import patch
 from feedctrl.controls import (parse_control,parse_profile,rerank,normalize_scores,

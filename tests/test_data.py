@@ -1,5 +1,4 @@
 import hashlib
-import json
 import zipfile
 import pytest
 from feedctrl.data import make_fixture, save_data, load_data, validate_data, file_hash

@@ -1,6 +1,6 @@
-# Versions measured in the Linux CPU verification environment.
-# torch is needed only for the trained recommender and the original experiments
-# (extra "recommender"). Install it from its official CPU index, or from PyPI.
+# Exact versions of the clean-copy gate (Windows 11, Python 3.12). Install with:
+#   py -3.12 -m venv .venv && .venv\Scripts\python.exe -m pip install -r requirements-tested.txt -e .
+# torch is installed from PyPI (CPU build on Windows).
 numpy==2.3.5
 scipy==1.17.1
 torch==2.5.1
@@ -10,4 +10,5 @@ pytest==9.0.2
 httpx==0.28.1
 pydantic==2.13.5
 jsonschema==4.26.0
-
+openai==2.21.0
+anthropic==0.89.0

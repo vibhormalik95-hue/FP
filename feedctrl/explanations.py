@@ -74,20 +74,3 @@ def generate_explanation(item_id: int, categories: list[str], history: list[int]
             'source':'ollama_constrained_fact_selection','provenance':provenance,
             'cache_key':key,'signal_key':signal_key}
 
-
-def cached_explanation(item_id: int, categories: list[str], history: list[int], item_categories: dict[int,list[str]],
-                       index_path: str | Path='results/explanations.json') -> dict:
-    fallback=generate_explanation(item_id,categories,history,item_categories)
-    path=Path(index_path)
-    if path.exists():
-        index=json.loads(path.read_text(encoding='utf-8'))
-        for record in index.get('explanations',[]):
-            if record.get('signal_key')==fallback['signal_key'] and record.get('source')=='ollama_constrained_fact_selection':
-                statements=record.get('statements')
-                if (type(record.get('item_id')) is int and record['item_id']==item_id
-                    and isinstance(statements,list) and 1<=len(statements)<=3
-                    and all(isinstance(statement,str) and statement in fallback['allowed_statements'] for statement in statements)
-                    and isinstance(record.get('provenance'),dict) and record['provenance'].get('digest')):
-                    valid=list(dict.fromkeys(statements))
-                    return {**record,'text':' '.join(valid),'statements':valid}
-    return fallback

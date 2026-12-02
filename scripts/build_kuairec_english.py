@@ -89,7 +89,8 @@ def translate(texts, provider, ledger, batch=40):
     return out
 
 
-def main() -> int:
+def parse_args(argv=None):
+    from scripts.run_app import default_cap
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--data", default="data/processed.json")
     ap.add_argument("--captions", default="data/raw/kuairec_caption_category.csv")
@@ -97,7 +98,18 @@ def main() -> int:
     ap.add_argument("--output", default=f"data/kuairec_text_en-{ENGLISH_VERSION}.json")
     ap.add_argument("--model", default="gpt-5-mini")
     ap.add_argument("--budget-usd", type=float, default=3.0)
-    args = ap.parse_args()
+    ap.add_argument("--max-calls", type=int, default=None,
+                    help="no model call starts after this many (default 30: the translator is a paid provider)")
+    args = ap.parse_args(argv)
+    args.provider = "openai"
+    args.cap_notice = default_cap(args)
+    return args
+
+
+def main(argv=None) -> int:
+    args = parse_args(argv)
+    if args.cap_notice:
+        print(args.cap_notice, flush=True)
     rows, provenance = read_caption_table(ROOT / args.captions)
     processed = json.loads((ROOT / args.data).read_text(encoding="utf-8"))
     gloss = json.loads((ROOT / args.gloss).read_text(encoding="utf-8"))
@@ -117,7 +129,7 @@ def main() -> int:
     for t in every:
         base = strings.get(t) or labels.get(t) or t
         en[t] = normalise(patch_hashtags(normalise(base), labels))
-    provider, ledger = None, Ledger(budget_usd=args.budget_usd)
+    provider, ledger = None, Ledger(budget_usd=args.budget_usd, max_calls=args.max_calls)
     for attempt in range(3):
         left = [t for t in every if CJK.search(en[t])]
         print(f"pass {attempt + 1}: {len(left)} strings still hold CJK characters", flush=True)

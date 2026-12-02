@@ -1,0 +1,145 @@
+{
+ "note": "Invented demo arrivals for the offline later-arrival replay. Not KuaiRec data, not study data; the categories are existing KuaiRec category names so that watches can match them.",
+ "arrivals": [
+  {
+   "replay_id": "arrival-01",
+   "title": "Two-minute tomato and egg stir fry",
+   "description": "A home cook makes tomato and egg stir fry for one.",
+   "categories": [
+    "Delicious food",
+    "Food tutorial"
+   ],
+   "tags": [
+    "home cooking"
+   ]
+  },
+  {
+   "replay_id": "arrival-02",
+   "title": "Kitten meets the vacuum cleaner",
+   "description": "A grey kitten watches a robot vacuum for the first time.",
+   "categories": [
+    "Pets",
+    "Pet cat"
+   ],
+   "tags": [
+    "cat"
+   ]
+  },
+  {
+   "replay_id": "arrival-03",
+   "title": "Morning stretch for desk workers",
+   "description": "A physiotherapist shows five stretches for stiff necks.",
+   "categories": [
+    "Health"
+   ],
+   "tags": [
+    "stretching"
+   ]
+  },
+  {
+   "replay_id": "arrival-04",
+   "title": "Street food night market in Chengdu",
+   "description": "A walk through stalls selling skewers and noodles.",
+   "categories": [
+    "Delicious food",
+    "Food shop exploration"
+   ],
+   "tags": [
+    "night market"
+   ]
+  },
+  {
+   "replay_id": "arrival-05",
+   "title": "Five-a-side football trick shots",
+   "description": "Friends try trick shots on a small pitch.",
+   "categories": [
+    "Exercise",
+    "Ball sports",
+    "Football"
+   ],
+   "tags": [
+    "football"
+   ]
+  },
+  {
+   "replay_id": "arrival-06",
+   "title": "Phone scam call recorded by a retiree",
+   "description": "A retiree records a caller pretending to be the police and asking for money.",
+   "categories": [
+    "Livelihood news",
+    "Social incident"
+   ],
+   "tags": [
+    "scam"
+   ]
+  },
+  {
+   "replay_id": "arrival-07",
+   "title": "Dog learns to ring a bell for walks",
+   "description": "A border collie is trained to ring a bell at the door.",
+   "categories": [
+    "Pets",
+    "Pet dog"
+   ],
+   "tags": [
+    "dog training"
+   ]
+  },
+  {
+   "replay_id": "arrival-08",
+   "title": "Weekend trip to a mountain lake",
+   "description": "A couple camps beside a lake and films the sunrise.",
+   "categories": [
+    "Travel / Tourism"
+   ],
+   "tags": [
+    "camping"
+   ]
+  },
+  {
+   "replay_id": "arrival-09",
+   "title": "Cosplay convention highlights",
+   "description": "Costume makers show their armour builds at a convention.",
+   "categories": [
+    "Cosplay"
+   ],
+   "tags": [
+    "convention"
+   ]
+  },
+  {
+   "replay_id": "arrival-10",
+   "title": "Steamed buns from scratch",
+   "description": "Dough, filling and folding for pork buns, step by step.",
+   "categories": [
+    "Delicious food",
+    "Food tutorial"
+   ],
+   "tags": [
+    "baking"
+   ]
+  },
+  {
+   "replay_id": "arrival-11",
+   "title": "Sleep habits that help recovery",
+   "description": "A doctor explains how sleep affects recovery after illness.",
+   "categories": [
+    "Health"
+   ],
+   "tags": [
+    "sleep"
+   ]
+  },
+  {
+   "replay_id": "arrival-12",
+   "title": "Parrot imitates a ringtone",
+   "description": "A pet parrot copies the owner's phone ringtone.",
+   "categories": [
+    "Pets"
+   ],
+   "tags": [
+    "parrot"
+   ]
+  }
+ ]
+}

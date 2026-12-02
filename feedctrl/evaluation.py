@@ -98,14 +98,6 @@ def _fingerprint(value: Any) -> str:
     return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
 
 
-def _parsed_profile(command: dict) -> dict[str, float]:
-    if command["operation"] == "boost":
-        return {command["category"]: float(command["strength"])}
-    if command["operation"] == "mute":
-        return {command["category"]: -1.0}
-    return {}
-
-
 def run_evaluation(data: dict, model: Any, output_dir: str | Path, parser_backend: str = "rule",
                    seed: int = 42, request_seed: int = 2026, k: int = 10,
                    n_bootstrap: int = 5000, parser_kwargs: dict | None = None,
