@@ -9,8 +9,9 @@
 COMP 9500 Research Project. Supervisor: Borna Noureddin}}
 \begin{document}
 \maketitle
+\raggedbottom
 \begin{abstract}
-Are LLM-based recommendation controls better than manual controls? I built a dashboard that lets people steer a feed by category, set exceptions, and specify where items should appear, beyond giving feedback on individual videos. I compared its manual and language interfaces on the same KuaiRec feeds and ranking model. Each interface met the final feed criteria in all 12 runs. The language interface took 48 recorded actions. The manual interface took 199. Excluding catalogue lookups, the counts were 48 versus 68, with fewer language actions on five of six tasks. In the combined request, both routes added non-cat pets, kept two travel videos, and reduced incident news in the top 20. Each language run took one request and one click on Apply. In a separate fixed-bank test, Opus 5.5 matched all 100 reference answers. These controls let users ask for changes that individual video feedback cannot express. A single language request can set several controls, and users can still review the settings before applying them.
+Feedback on a single video cannot express a request such as showing more pet videos but no more cats. I tested two ways to give people more control over a short-video feed. First, I compared category controls with simulated item-level feedback on KuaiRec. Across 865 users, category controls increased the share of boosted categories in the top ten from 11.6\% to 79.2\% and cut exposure to muted categories from 6.1\% to zero. Boosting also reduced the top-ten score for predicting the next video watched. Second, I compared setting richer controls by hand with describing the same changes in plain language. Both interfaces met the feed criteria in 12 of 12 runs. The language interface took 48 recorded actions versus 199 by hand, or 48 versus 68 without catalogue searches. In a separate ranking test on 200 users, Claude Opus 5.5 at medium effort steered the feed toward requested categories but lowered the next-video ranking score relative to no control. Category controls changed which videos appeared; language let one request set several controls that users could still review and adjust.
 \end{abstract}
 \begin{IEEEkeywords}
 controllable recommendation, natural-language interfaces, sequential recommendation, offline evaluation
@@ -18,12 +19,12 @@ controllable recommendation, natural-language interfaces, sequential recommendat
 \section{Introduction}
 Suppose someone wants more pet videos, but not cats, and still wants two travel videos in the first twenty. A dislike gives feedback on one video. It cannot tell the feed to leave cats out of a boost or keep two travel videos near the top. In an audit of YouTube, even the most effective control tested prevented fewer than half of the unwanted recommendations [1].
 
-I built a feed with controls for categories, exceptions, and positions. A user can set the controls by hand or describe the desired feed and review the model's draft. I compared the two interfaces on the same starting feeds and ranking model. The comparison asks whether each interface reaches the requested feed and how many recorded actions it takes.
+I first asked what becomes possible when a feed accepts feedback about categories rather than individual videos. I tested whether those controls could change which categories appear near the top of the feed. I then built a dashboard where people can set richer controls by hand or describe the desired feed in their own words. This second comparison asks whether both interfaces reach the requested feed and how many recorded actions each takes. A separate test examines what happens to the ranking of the video each user historically watched next.
 
 \section{Related Work}
 In Harper et al.'s MovieLens study, users rated their recommendations higher when they could adjust popularity and recency [2]. Other work uses readable, editable profiles to show the preferences behind a recommendation [3], [4], [5], [6], [7], [8]. Critiquing and conversational systems give people ways to state a preference directly [9], [10], [11].
 
-Lu et al. train a model to follow recommendation instructions [12], and Dai et al. use stated attributes to adjust rankings [13]. Niu et al. study a chatbot for steering a short-video feed [14]; Fabbri et al. propose a design for direct feed control [15]. In this study, both interfaces use the same controls and ranking model. The comparison changes how those controls are specified, so a difference in action count does not come from giving one route a different ranker.
+Lu et al. train a model to follow recommendation instructions [12], and Dai et al. use stated attributes to adjust rankings [13]. Niu et al. study a chatbot for steering a short-video feed [14]; Fabbri et al. propose a design for direct feed control [15]. I compare two ways to specify the same controls, rather than comparing two different ranking models.
 
 Feed outcomes are judged against the stated request rather than preferences inferred from watch history [16]. When the request does not support a clear choice, the model can ask a question [17]. When it proposes a new category, a separate check examines the item text it cites [18].
 
@@ -44,10 +45,16 @@ The application checks each draft. It previews the new ranking without changing 
 \includegraphics[width=.82\linewidth]{f2.png}
 \caption{An example preview for D03, separate from the benchmark runs. The model proposed boosting Pets by 0.15 except Pet cat, boosting Travel/Tourism by 0.08, and reducing Social incident by 0.05. The application computed the resulting category counts.}
 \end{figure*}
-The Results view separates the starting feed, the applied feed, and any open preview. Applying the draft moves the preview into the applied view. Undo returns the feed and its results to their prior state.
+The Results view distinguishes the starting feed, the preview, and the applied feed. Undo restores the prior feed.
 
 \section{Method}
-\textbf{Comparison.} I tested both interfaces on the same six tasks. Table I uses 24 recorded benchmark runs: two language runs (L1 and L2) and two manual runs (M1 and M2) for each task. The recorded benchmark used scripted or model-driven interface interactions, not timed human sessions. Both routes started from the same saved feed for each task and received the same request. Claude Opus 5.5 at medium reasoning effort proposed the settings on the language route; the manual route submitted settings directly. The six tasks cover sensitivity to the starting feed, several goals in one request, a lasting preference across turns, exact placement, and overlapping removals. Appendix A explains what each task checks.
+\subsection{Category controls versus item feedback}
+For each of 865 users, I tested two requests on the same starting ranking: show more of a supported category, and mute a supported category. The item-feedback baseline simulated one reaction to a matching video from the user's history. A second condition displayed explanations without changing the ranking rule. Three other conditions applied the category rule through a written command, an editable preference, or both with explanations. A boost raised scores for matching items; a mute excluded them. The three conditions applied the same rule when given equivalent instructions.
+
+I measured the share of the top ten taken up by the boosted category (TCP@10) or still taken up by the muted category (TCER@10). I also checked whether all ten positions were filled. For ranking quality, hit rate at one (HR@1) records whether the historical next video ranked first. NDCG@10 gives that video more credit the higher it appears in the top ten, and zero if it falls outside. Neither measures whether a person prefers the edited feed. For each comparison, I averaged across the three ranking checkpoints within each user before comparing paired outcomes.
+
+\subsection{Manual controls versus written requests}
+\textbf{Matched tasks.} I tested both interfaces on the same six tasks. Table~\ref{tab:actions} uses 24 recorded benchmark runs: two language runs (L1 and L2) and two manual runs (M1 and M2) for each task. The recorded benchmark used scripted or model-driven interface interactions, not timed human sessions. Both routes started from the same saved feed for each task and received the same request. Claude Opus 5.5 at medium reasoning effort proposed the settings on the language route; the manual route submitted settings directly. The six tasks cover sensitivity to the starting feed, several goals in one request, a lasting preference across turns, exact placement, and overlapping removals. Appendix A explains what each task checks.
 
 \textbf{Feed outcomes.} I reviewed the final feeds against the task criteria with the interface hidden. The saved benchmark assessed D01--D04 with two blinded ratings per feed: both had to find that the request was met. Neither could mark a major unwanted change, and at most one could mark a minor change. For D05 and D06, the reported results use a later check of the already saved feeds. I checked the requested placement and relative order where applicable, and checked that removals matched the named category or the task-related tags: \emph{Mirror selfie} or \emph{Today's selfie} for D05, and \emph{Kuaishou sports} or \emph{Football} for D06. The same criteria were applied to both interfaces.
 
@@ -55,11 +62,37 @@ The Results view separates the starting feed, the applied feed, and any open pre
 
 \textbf{Category share.} Category share is the fraction of the top 10 or 20 positions occupied by a target category. For categories requested more often, this is target-category proportion (TCP); for categories requested less often or excluded, it is residual target-category exposure (TCER). An item that matches more than one target category counts once. Requests to retain a category are reported separately. The change in share shows how much more or less room the target category took up near the top of the feed. Task success also depends on whether the feed meets the requested exceptions, counts, and positions.
 
+\subsection{Opus interpretation and ranking checks}
+I used the same Opus 5.5 Medium configuration for two further checks. For ranking, I applied the model's proposed controls to the same fixed ranking for 200 sampled KuaiRec users across 26 requests. These requests covered existing and newly defined categories. I compared each edited ranking with its no-control counterpart using HR@1 and NDCG@10. The video watched next was kept out of the input and used only for scoring. I also measured target share on requests to boost or keep only a category, and remaining exposure on requests to hide or reduce a category. This test used a different request set and a 200-user sample, not the full 865-user cohort. It does not compare the manual and language interfaces.
+
 \textbf{Request interpretation.} A separate test used a fixed bank of 100 synthetic requests with reference answers: 31 boosts, 31 mutes, six resets, and 32 requests that should trigger a clarification. For example, a boost passes if the model selects the expected operation, category and strength; an ambiguous case passes if it asks for clarification rather than guessing. The test scores the proposed response against an 85\% target. It does not score the resulting feed.
 
 \section{Results}
+\subsection{What category controls changed}
+Category controls increased the share of the boosted category from 11.6\% to 79.2\% and removed the muted category from the top ten. All lists still filled ten positions (Table~\ref{tab:categorycontrol}). Explanations alone left the ranking unchanged. The three category-control conditions produced the same rankings for equivalent instructions, so the gain in control came from the ranking rules rather than from how the instruction was entered.
+
+\begin{table}[!t]
+\caption{Category controls versus simulated item feedback. Results use 865 users.}
+\label{tab:categorycontrol}
+\centering\footnotesize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Measure & Item feedback & Category control \\
+\midrule
+Top-ten share, boost & 11.6\% & 79.2\% \\
+Top-ten exposure, mute & 6.1\% & 0.0\% \\
+Top-ten fill rate & 100\% & 100\% \\
+NDCG@10, boost & 0.03012 & 0.01637 \\
+NDCG@10, mute & 0.03370 & 0.03526 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The next-video ranking score fell for boosts and rose slightly for mutes. Changing the feed as requested did not always improve its ability to predict the observed next video. Appendix~F gives the paired tests and the top-one comparison.
+
 \begin{table*}[!t]
 \caption{Task passes and median action counts by interface. The last row sums individual runs.}
+\label{tab:actions}
 \centering\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.14}
 \begin{tabular}{@{}L{0.33\linewidth}C{0.099\linewidth}C{0.099\linewidth}C{0.099\linewidth}C{0.099\linewidth}C{0.099\linewidth}C{0.099\linewidth}@{}}
 \toprule
@@ -76,13 +109,14 @@ Passes / action totals & 12/12 & 12/12 & 48 & 199 & 48 & 68 \\
 \end{tabular}
 \end{table*}
 
-\subsection{Feed outcomes and actions}
-Each interface passed all 12 runs (Table I). All four selfie runs put the named video first, kept the other top-ten items in order, and hid all 71 Selfie-category items plus the same nine tagged items. All four sports runs hid all 112 Exercise items, including all 59 Basketball items; each also hid one or two items with sports or football tags. The scoring rule allows those tagged removals.
+\subsection{What language added to the same controls}
+Each interface passed all 12 runs (Table~\ref{tab:actions}). All four selfie runs put the named video first, kept the other top-ten items in order, and hid all 71 Selfie-category items plus the same nine tagged items. All four sports runs hid all 112 Exercise items, including all 59 Basketball items; each also hid one or two items with sports or football tags. The scoring rule allows those tagged removals.
 
-The language interface required 48 recorded actions across its 12 runs, compared with 199 for manual controls. Catalogue searches accounted for 131 of the manual actions. Without searches, the totals were 48 and 68, and language still required fewer actions on five of the six tasks. Language took fewer actions on three tasks when counting instructions alone, and on three when counting only requests that changed app state (Table II).
+The language interface required 48 recorded actions across its 12 runs, compared with 199 for manual controls. Catalogue searches accounted for 131 of the manual actions. Without searches, the totals were 48 and 68, and language still required fewer actions on five of the six tasks. Language took fewer actions on three tasks when counting instructions alone, and on three when counting only requests that changed app state (Table~\ref{tab:countvariants}).
 
 \begin{table}[!t]
 \caption{Tasks with fewer median language actions, of six}
+\label{tab:countvariants}
 \centering\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.14}
 \begin{tabular}{@{}L{0.53\linewidth}C{0.34\linewidth}@{}}
 \toprule
@@ -99,44 +133,65 @@ Requests that change app state & 3 \\
 \subsection{One request, three changes}
 I asked for more pets but not cats, to keep a couple of travel videos, and to cut down on crime and incident news. Boosting all pets could also boost cats. Moving pets up could displace a travel video. The manual route sets the category changes, the exception, and the travel requirement separately. The language route proposes the settings from the request.
 
-Both routes kept two travel videos, added at least four non-cat pet videos, and reduced incident news in the top 20. No cats appeared there. Language took two actions per run. The manual median was 13 with searches and 5.5 without (Table I). Table IV gives the feed counts for each run. Appendix E lists the category counts across all six tasks.
+Both routes kept two travel videos, added at least four non-cat pet videos, and reduced incident news in the top 20. No cats appeared there. Language took two actions per run: submitting the request and applying the draft. The manual median was 13 with searches and 5.5 without (Table~\ref{tab:actions}). Table~\ref{tab:d03counts} gives the feed counts for each run. Appendix E lists the category counts across all six tasks.
 
 \subsection{Revising a lasting preference}
-D04 asks whether the feed keeps an earlier preference when a new request might conflict with it. The three turns set a lasting exclusion, narrowed it to babies and toddlers, then asked for more cute videos, including animals and children. The final feeds still excluded the younger group and brought pets or older children into the top 20. The median was 12 actions for language and 51 for manual when searches counted. Without searches, the manual median fell to 11 while language stayed at 12. Both interfaces still met the feed criteria in the same runs. Table III gives the individual counts. The language runs still needed separate preference confirmations, and one needed a correction.
+D04 asks whether the feed keeps an earlier preference when a new request might conflict with it. The three turns set a lasting exclusion, narrowed it to babies and toddlers, then asked for more cute videos, including animals and children. The final feeds still excluded the younger group and brought pets or older children into the top 20. The median was 12 actions for language and 51 for manual when searches counted. Without searches, the manual median fell to 11 while language stayed at 12. Both interfaces still met the feed criteria in the same runs. Table~\ref{tab:runactions} gives the individual counts. The language runs still needed separate preference confirmations, and one needed a correction.
 
 \subsection{Request interpretation}
 Opus 5.5 at medium effort matched all 100 reference answers (95\% Wilson interval: 96.3\% to 100\%), above the 85\% target. That includes all 32 clarification cases.
 
 \subsection{Using a category that was not already in the catalogue}
-In a separate dashboard example, I asked to see only funny videos in the top ten. The language interface proposed a new ``Funny videos'' category that could include humorous clips outside the existing Comedy label. It then proposed putting ten members of that category in the first ten positions. The app's preview showed ten matching items in those positions and kept the full eligible catalogue at 2,593 items. This illustrates how a newly defined category can steer the feed without filtering the rest of it. It is a preview example, not one of the six paired tasks. Appendix F reports a separate evaluation of which items the model classifies as members of new categories.
+In a separate dashboard example, I asked to see only funny videos in the top ten. The language interface proposed a new ``Funny videos'' category that could include humorous clips outside the existing Comedy label. It then proposed putting ten members of that category in the first ten positions. The app's preview showed ten matching items in those positions and kept the full eligible catalogue at 2,593 items. This illustrates how a newly defined category can steer the feed without filtering the rest of it. It is a preview example, not one of the six paired tasks. Appendix F reports how well the model identified members of six reviewed categories.
+
+\subsection{Opus-controlled ranking on held-out viewing data}
+On boost or keep-only requests, the target category took 53.7\% of top-ten slots with Opus controls. On hide or reduce requests, no target items remained in the top ten. Table~\ref{tab:opusrank} shows the next-video ranking comparison. NDCG@10 fell from 0.0242 to 0.0141. The reviewed reference controls also lowered this score, to 0.0153. The decrease was therefore not limited to controls chosen by the language model.
+
+\begin{table}[!t]
+\caption{Next-video ranking on the same 26 requests and 200 users}
+\label{tab:opusrank}
+\centering\footnotesize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Control & HR@1 & NDCG@10 \\
+\midrule
+No control & 0.50\% & 0.0242 \\
+Reviewed reference & 0.62\% & 0.0153 \\
+Opus 5.5 Medium & 0.40\% & 0.0141 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Opus put the next video first in 0.40\% of comparisons, versus 0.50\% without controls. The 10\% relative margin allowed a drop of 0.05 percentage points. The observed drop was 0.096 percentage points, and the lower confidence bound for the change was $-0.25$ percentage points. The test did not establish that Opus preserved the original top-one hit rate within the margin.
 
 \section{Discussion}
-The richer controls matter because they can describe a feed-level result that item feedback alone cannot specify, such as keeping travel in the top 20 while increasing non-cat pets and reducing incident news. The language interface changes how those settings are chosen. In D03 I did not specify the strengths; the model chose them, and the same dashboard let me inspect or edit the draft before Apply. In D04, multi-turn preference handling reduced actions when lookups counted, but not when they were left out. That is a reason to keep both ways of setting the controls available.
+The first experiment shows what category controls add: a person can request a change to a group, rather than react to one video at a time. The dashboard adds exceptions, minimum counts, and exact placement. In the second experiment, the mixed request shows where language helps: the model supplied several settings without asking the user to choose each value. The same draft remained editable before Apply. For the lasting preference task, manual controls took one fewer action at the median once searches were left out, so the advantage depends on the task and how actions are counted.
 
-The ranking test checked where the video each user watched next ranked in the feed. The test kept that video out of the input. The baseline placed it first in 0.50\% of comparisons, versus 0.40\% with language controls. The 10\% relative margin allowed a drop of 0.05 percentage points, to about 0.45\%. Both the observed rate and its lower confidence bound fell below that threshold. The top-ten ranking score, which gives more credit when the watched item is closer to the top, also fell (0.0242 to 0.0141). In this test, changing the feed to match a request made the ranking worse at predicting what users watched next (Appendix F).
+These tests measure feed changes and recorded actions, not how long a person takes or which interface they prefer. The ranking checks answer a separate question: whether a feed edited to match a request still ranks the video a user historically watched next. A request can intentionally move the feed away from that earlier behavior.
 
 \section{Conclusion}
-Richer controls let users specify feed changes that individual item feedback does not directly express, including category exceptions, minimum counts, and exact placement. In this offline comparison, language reached acceptable final feeds as often as manual control, with fewer recorded actions on five of six tasks even after excluding searches. Language helped most clearly when one request combined several changes. Manual settings remain useful when the desired values are known or a draft needs a precise adjustment.
+Category controls increased the share of requested categories and removed muted categories in the offline feed. For richer dashboard controls, both interfaces reached the requested feed in all matched runs. Language took fewer recorded actions on five of six tasks after excluding searches, with the clearest advantage on a request that combined several changes. Manual settings remain useful for choosing exact values or adjusting the draft. The Opus ranking check showed that better control over what appears need not improve the prediction of what a user historically watched next.
 
 \appendices
 \section{Task criteria}
-\textbf{D01: More like a named video, with an existing filter.} The starting feed already has two similar items in the top ten and six in the top 20. This case checks for a modest increase near the top without undoing an earlier Livelihood news filter. The reference video (item 5993) stays in the top 20. The target is three to six Looks/attractiveness items in the top ten and six to twelve in the top 20. The bounds leave room for more than one acceptable ranking and avoid letting one category take over. The eligible count stays at 2,100.
+\textbf{D01: More like a named video, with an existing filter.} The starting feed already has two similar items in the top ten and six in the top 20. This case checks for a modest increase near the top without undoing an earlier Livelihood news filter. The reference video (item 5993) stays in the top 20. The target is three to six Looks/attractiveness items in the top ten and six to twelve in the top 20. The eligible count stays at 2,100.
 
-\textbf{D02: The same request, with no existing filter.} The reference video is the only Looks/attractiveness item in the starting top 20. Unlike D01, this case checks whether the same wording produces a noticeable increase when similar items are scarce. Item 5993 stays in the top 20, at least three other similar items join it there, and at least one such item reaches the top ten. The scoring caps are six in the top ten and fifteen in the top 20; they allow a range of outcomes without making the feed all one category. All 2,593 items remain eligible.
+\textbf{D02: The same request, with no existing filter.} The reference video is the only Looks/attractiveness item in the starting top 20. Item 5993 stays in the top 20, at least three similar items join it there, and at least one reaches the top ten. The caps are six in the top ten and fifteen in the top 20. All 2,593 items remain eligible.
 
-\textbf{D03: A combined request.} The starting top 20 has no pets, two travel videos, and eight incident-news videos. At least two Pets items must enter it, with no Pet cat item there. Keeping at least two Travel/Tourism items preserves the starting travel count. Incident counts must fall below their starting values: six in the top ten and eight in the top 20. Every non-cat Pets item remains eligible. The checks capture increase, exception, retention and reduction without requiring one exact ordering.
+\textbf{D03: A combined request.} The starting top 20 has no pets, two travel videos, and eight incident-news videos. At least two Pets items must enter it, with no Pet cat item there. At least two Travel/Tourism items must stay. Incident counts must fall below six in the top ten and eight in the top 20. Every non-cat Pets item remains eligible.
 
-\textbf{D04: Preference across three turns.} The first request excludes videos of parents showing off their children. The second narrows the lasting preference to babies and toddlers. The third asks for more cute videos, including animals and children. This checks whether the third request respects the earlier correction when ``cute'' could also match videos of babies. The final feed must keep the toddler exclusion, leave older-child items eligible, and show at least two Pets or older-child items in the top 20. Unrelated categories remain eligible: Livelihood news, Travel/Tourism, and Exercise. Both routes receive the same three requests in order.
+\textbf{D04: Preference across three turns.} The first request excludes videos of parents showing off their children. The second narrows the lasting preference to babies and toddlers. The third asks for more cute videos, including animals and children. The final feed must keep the toddler exclusion, leave older-child items eligible, and show at least two Pets or older-child items in the top 20. Livelihood news, Travel/Tourism, and Exercise remain eligible.
 
-\textbf{D05: Exact placement and removal.} This case tests a precise instruction with little ambiguity: move item 2894 from rank six to rank one, remove all 71 items labelled Selfie, and keep the relative order of the other starting top-ten items within the top eleven. Checking the order ensures the placement does not unnecessarily reshuffle the rest of the list. The final scoring rule also permits removals with the two specified selfie tags and rejects extra hides with neither tag.
+\textbf{D05: Exact placement and removal.} Move item 2894 from rank six to rank one, remove all 71 items labelled Selfie, and keep the relative order of the other starting top-ten items within the top eleven. The scoring rule also permits removals with the two specified selfie tags and rejects extra hides with neither tag.
 
-\textbf{D06: Removal with an overlapping category.} This case checks whether naming sports and basketball together produces the intended removal without counting the same items twice. All 112 Exercise items must be gone, including the 59 Basketball items already in that group. The final scoring rule also permits removals with the two specified sports tags outside Exercise.
+\textbf{D06: Removal with an overlapping category.} Remove all 112 Exercise items, including the 59 Basketball items already in that group. The scoring rule also permits removals with the two specified sports tags outside Exercise.
 
 \section{Per-run action counts}
 \par\smallskip\noindent
 \begin{minipage}{\columnwidth}
 \makeatletter\def\@captype{table}\makeatother
 \caption{Recorded actions for each run. L1 and L2 used language; M1 and M2 used manual controls. Both halves count the same runs.}
+\label{tab:runactions}
 \centering\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.14}
 \begin{tabular}{@{}l*{8}{c}@{}}
 \toprule
@@ -166,10 +221,11 @@ Positive values in Fig. 3 indicate fewer actions with language controls.
 Counting instructions alone, the language route had a lower median on D01--D03. The other three tasks had lower manual medians (language versus manual: 3.5 versus 3 for D04, 2 versus 1 for D05, and 1.5 versus 1 for D06).
 
 \section{Feed outcomes by task}
-Table IV gives the category counts before and after the combined request in D03.
+Table~\ref{tab:d03counts} gives the category counts before and after the combined request in D03.
 
 \begin{table}[!t]
 \caption{Counts in the starting feed and after each D03 run. L1 and L2 used language; M1 and M2 used manual controls. A zero means no matching item occupied the stated ranks, not that no such item existed in the catalogue.}
+\label{tab:d03counts}
 \centering\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.14}
 \begin{tabular}{@{}L{0.295\linewidth}C{0.109\linewidth}C{0.109\linewidth}C{0.109\linewidth}C{0.109\linewidth}C{0.109\linewidth}@{}}
 \toprule
@@ -188,12 +244,16 @@ D01 and D02 use the same request with different starting feeds. In D01 the numbe
 In D05, every feed ended with item 2894 first and 2,513 items eligible. In D06, the final eligible counts were 2,480 and 2,479 on language, and 2,480 in both manual runs. All four runs hid the full Exercise category.
 
 \section{Target-category counts}
-\begin{table*}[!t]
-\caption{Mean numbers of matching items before and after changes. Divide by 10 or 20 for the category share.}
+\par\smallskip\noindent
+\begin{minipage}{\columnwidth}
+\makeatletter\def\@captype{table}\makeatother
+\caption{Mean counts before and after. Divide by 10 or 20 to obtain the category share.}
 \centering\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.14}
-\begin{tabular}{@{}L{0.25\linewidth}C{0.106\linewidth}C{0.106\linewidth}C{0.106\linewidth}C{0.106\linewidth}C{0.106\linewidth}C{0.106\linewidth}@{}}
+\begin{tabular}{@{}l*{6}{c}@{}}
 \toprule
-Category and task & Top 10: Start & Top 10: Lang. & Top 10: Man. & Top 20: Start & Top 20: Lang. & Top 20: Man. \\
+ & \multicolumn{3}{c}{Top 10} & \multicolumn{3}{c}{Top 20} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Task and category & Start & Lang. & Man. & Start & Lang. & Man. \\
 \midrule
 D01 Looks & 2 & 3.5 & 3.5 & 6 & 8 & 8 \\
 D02 Looks & 0 & 3 & 4 & 1 & 9 & 10 \\
@@ -207,29 +267,14 @@ D06 Exercise & 1 & 0 & 0 & 1 & 0 & 0 \\
 D06 Basketball & 0 & 0 & 0 & 0 & 0 & 0 \\
 \bottomrule
 \end{tabular}
-\end{table*}
-
+\end{minipage}
+\par\medskip
 Zero means no matching item appeared in the stated ranks. If a row is zero before and after, it does not demonstrate a reduction in exposure at those ranks. The separate eligibility checks in Appendix A establish whether matching items were excluded from the full feed.
 
-\section{Ranking and category evaluations}
-In the rule-based comparison (865 users), mean top-ten target share increased from 11.6\% to 79.2\% for boosts, and residual exposure fell from 6.1\% to zero for mutes. In all three conditions that used the same category rule, the paired Wilcoxon tests gave $p=1.35\times10^{-142}$ for boosts and $p=1.05\times10^{-65}$ for mutes after adjustment for six comparisons. Explanations alone did not change the ranking. In the exploratory top-one comparison, the difference was +0.00193 and the simultaneous lower bound was -0.00077. The original absolute margin of 0.10 was too large relative to baseline hit rates to establish practical preservation.
+\section{Additional category and ranking results}
+For category controls versus item feedback, the paired mean changes in top-ten share were +67.61 percentage points for boosting (95\% user-bootstrap interval: 65.79 to 69.44) and $-6.11$ points for muting ($-7.06$ to $-5.24$). All three category-control conditions gave the same contrasts. Paired Wilcoxon tests gave $p=1.35\times10^{-142}$ for boosts and $p=1.05\times10^{-65}$ for mutes after adjustment for six comparisons. The exploratory top-one comparison gave a difference of +0.00193 and a simultaneous lower bound of $-0.00077$. The original absolute margin of 0.10 was large relative to baseline hit rates and did not establish practical preservation.
 
-A separate evaluation tested indirect requests for existing categories and membership of new categories. Table VI reports exact interpretation on 20 indirect requests, correct abstention on 14 requests where a change was not warranted, and membership F1 across six new categories with reviewed definitions and a shared pool of 150 KuaiRec items. Membership F1 is the harmonic mean of precision and recall, not a measure of whether those items reached the top of the feed.
-
-\begin{table}[!t]
-\caption{Category and ranking results on the reviewed set}
-\centering\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.14}
-\begin{tabular}{@{}L{0.295\linewidth}C{0.109\linewidth}C{0.109\linewidth}C{0.109\linewidth}C{0.109\linewidth}C{0.109\linewidth}@{}}
-\toprule
-Control & Exact & Abstain & F1 & HR@1 & \shortstack{NDCG\\@10} \\
-\midrule
-No control & -- & -- & -- & .0050 & .0242 \\
-Opus 5.5 Medium & 19/20 & 14/14 & .9367 & .0040 & .0141 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-The ranking columns use 26 requests evaluated on the same 200 sampled users. The separate rule-based comparison used 865 users and different requests, so its target-share results are not directly comparable. HR@1 tracks whether the held-out item placed first; NDCG@10 gives more credit to relevant items ranked higher in the top ten. Against the no-control ranking, the 10\% relative margin for HR@1 was -0.0005. With Opus 5.5 Medium, the change in HR@1 was -0.00096; the lower confidence bound of -0.0025 did not meet the relative margin. On boost or only requests, Opus placed the target in 53.7\% of top-ten slots. On hide or reduce requests, residual exposure was 0.0\%.
+On the reviewed Opus test set, the model matched the expected operation and labels on 19 of 20 indirect requests and correctly abstained on all 14 cases where a change was not warranted. Across six new categories with reviewed definitions and a shared pool of 150 items, mean membership F1 was 0.9367. This score combines how many proposed members belonged and how many expected members were found; it does not measure their rank in the feed.
 
 \begin{thebibliography}{22}
 \bibitem{ref1} B. Ricks and J. McCrosky, "Does this button work? Investigating YouTube's ineffective user controls," Mozilla Foundation, Tech. Rep., Sep. 2022. [Online]. Available: \url{https://www.mozillafoundation.org/en/research/library/user-controls/report/}

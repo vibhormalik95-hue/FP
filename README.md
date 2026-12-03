@@ -16,6 +16,7 @@ An offline study of manual and natural-language controls for a short-video feed.
 
 Run these commands from the project folder to check the paper's recorded results:
 
+    python scripts/verify_frozen.py
     python evidence/opus-comparison/recompute.py
     python evidence/opus-comparison/category_shares.py
     python evidence/opus-parser/verify.py

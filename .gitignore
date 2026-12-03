@@ -9,7 +9,6 @@ web/node_modules/
 /runtime/
 data/raw/
 *.log
-!/study/e2/evidence/audit/*.log
 *.aux
 *.bbl
 *.blg

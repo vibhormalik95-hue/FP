@@ -48,11 +48,7 @@ A file whose hash differs is reported and the command fails. Linux/macOS (or Git
 .\run-all-tests.cmd
 ```
 
-Linux/macOS: `.venv/bin/python scripts/run_all_tests.py`. Runs the Python tests, the front-end tests, a fresh front-end
-build (it must equal the committed `web/dist`), and
-`scripts/verify_frozen.py`: every file under `study/` against `study/FROZEN-SHA256.txt` (the 4 redacted copies listed in
-`study/REDACTIONS.json` against the public hash of their entry, which must name the frozen hash), the reported Experiment 1
-means, and the fetched inputs against their published hashes. One test in `tests/test_controls.py` is skipped by
+Linux/macOS: `.venv/bin/python scripts/run_all_tests.py`. Runs the Python tests, the front-end tests, a fresh front-end build, and SHA-256 checks for the frozen Experiment 1 summary and fetched inputs. One test in `tests/test_controls.py` is skipped by
 design: it needs the private parser development banks, which are not distributed.
 
 ## 4. Run
@@ -78,31 +74,7 @@ On Linux or macOS, after installing the dependencies and fetching the assets, st
   is required because the parser banks (`data/parser_test.jsonl`) are private, and the Llama arm needs Ollama with
   llama3.1:8b and the frozen parse cache. `scripts/fetch_data.py` and `scripts/train.py` rebuild the data and checkpoints
   from the KuaiRec download (not needed to rerun the metrics).
-* `study/e2/`, `study/protocols/`: Experiment 2 protocol, rubric and evidence. The code that built its references is
-  not part of this submission (it is available from the author on request).
-* `study/e3/`: the frozen Experiment 3 evaluation set and its measured runs. The workflows they measured belong to the
-  earlier version of the app (available from the author on request); this app is a new implementation and is not the
-  measured system.
-* The frozen files are kept byte for byte, except four redacted copies: the supervisor's name, the local account and
-  computer names and two home-directory paths were replaced by placeholders (`study/REDACTIONS.json` lists each
-  substitution, the original and public hashes). The originals are kept privately by the author. Other frozen files
-  still name the author (as labeller, reviewer or owner), the author's GitHub login, and AI agents whose working names
-  are first names; they hold no secret.
 
-## 6. Manual vs model comparison
+## Build the paper
 
-The [paper comparison receipt](../evidence/opus-comparison/README.md) recomputes the six-task results
-offline. The command below runs a different comparison suite on the current app; it does not recreate
-the paper's 24 runs.
-
-**Paid model calls** (one or more per task). `--max-calls 30` stops the script before call 31 (30 is also the
-default for a paid provider) and keeps the results written so far; `--only T01` runs one task:
-
-```
-.venv\Scripts\python.exe scripts\compare_manual_llm.py --provider claude-cli --model claude-opus-5-5 --effort medium --max-calls 30 --only T01
-```
-
-Without `--only` it runs every task and the memory part, as far as the cap allows. Writes
-`evidence/manual-vs-llm/<run>/` (tasks, drafts, metrics, steps and corrections). The app shows the saved six-task paper comparison separately.
-
-For browser checks, see [Tests in the app guide](TRY-THE-APP.md#tests).
+In the paper/source directory, run pdflatex COMP9500-Paper.tex twice with IEEEtran installed.
