@@ -1,17 +1,18 @@
 # Reproduce from a clean copy
 
 Tested on Windows 11 with Python 3.12 and Node 22. The Windows commands are for Windows PowerShell 5.1 (they also
-run in cmd.exe). Paid commands are marked **Paid model calls** before the command. Linux/macOS commands follow each Windows block; they were not run on Linux or macOS for
+run in cmd.exe). Linux/macOS commands follow the Windows commands; they were not run on Linux or macOS for
 this submission. Nothing outside this folder is needed except the downloads below.
 
-## Verify the paper or try the current app
+## Verify the paper
 
-- **Check the reported results:** run `python evidence/opus-comparison/recompute.py`
-  from the main project folder. Check category shares with `python evidence/opus-comparison/category_shares.py` and the parser score with `python evidence/opus-parser/verify.py`.
-- **Try the current app:** follow the [Windows quick start](TRY-THE-APP.md). It covers
-  the manual route and both API-key options.
+Run these commands from the project folder to check the paper's recorded results:
 
-Run python evidence/opus-heldout/verify.py to recompute the separate ranking comparison from its saved case scores.
+    python scripts/verify_frozen.py
+    python evidence/opus-comparison/recompute.py
+    python evidence/opus-comparison/category_shares.py
+    python evidence/opus-parser/verify.py
+    python evidence/opus-heldout/verify.py
 
 ## 1. Install
 
@@ -55,7 +56,7 @@ design: it needs the private parser development banks, which are not distributed
 
 Follow the [quick start](TRY-THE-APP.md). Open one local server and use either the manual controls or **Model setup** on that page. A provider may charge for requests made with your key.
 
-On Linux or macOS, after installing the dependencies and fetching the assets, start the same app with `.venv/bin/python scripts/run_app.py` and open http://127.0.0.1:8995/. The development and benchmark commands below are separate from normal use.
+On Linux or macOS, after installing the dependencies and fetching the assets, start the same app with `.venv/bin/python scripts/run_app.py` and open http://127.0.0.1:8995/.
 
 ## 5. Frozen study
 

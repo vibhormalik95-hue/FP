@@ -52,10 +52,9 @@ Ctrl+C when finished.
 
 See the [project README](../README.md#verify-the-papers-results) to verify the saved study results.
 
-## The demo server: all four routes on one page
+## Use a Claude Code subscription
 
-The demo also offers **Claude CLI (subscription)**, which uses the Claude Code CLI signed in on this computer (no API
-key, no project call cap, no automatic retry). Each CLI call runs in a dedicated headless tmux session,
+**Claude CLI (subscription)** uses the Claude Code CLI signed in on this computer, without an API key. Each CLI call runs in a dedicated headless tmux session,
 `feedctrl-claude`, inside WSL Ubuntu. From a fresh PowerShell window:
 
 ```powershell
@@ -66,18 +65,18 @@ claude auth status                          # once: must say "loggedIn": true (e
 .\run-app.cmd --provider claude-cli --model claude-opus-5-5 --effort medium --claude-terminal feedctrl-claude
 ```
 
-Then open [Feed Control](http://127.0.0.1:8995/). If port 8995 is busy, the app names the process holding it and does
-not start; stop that process (only if it is this project's server) and run the last line again.
+Then open the same [Feed Control](http://127.0.0.1:8995/) address.
 
 The **Headless Claude terminal** panel under Model setup shows that session's status: whether tmux and the session
 exist, draft calls running, runs since the server started and whether the CLI is signed in (yes or no and the plan
 type only). It shows no shell, no pane contents, no logs and no other tmux sessions. If WSL, tmux or the session is
 missing, the panel names the exact blocker.
 
-## Tests
+## Browser tests
+
+For the Python and front-end checks, see the [reproduction guide](REPRODUCE.md#3-checks).
 
 ```powershell
-.\.venv\Scripts\python.exe scripts\run_all_tests.py                  # Python, front-end, build and frozen-study checks
 $pw = "<path to node_modules\playwright>"                             # Playwright 1.56 with Chrome
 node tests\browser\demo-acceptance.cjs $pw runs\demo-acceptance      # starts its own TEST MODE server on 8995
 ```

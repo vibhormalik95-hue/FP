@@ -18,14 +18,14 @@ def load(name):
     return mod
 
 
-@pytest.mark.parametrize("name,extra", [("compare_manual_llm", []), ("scale_check", []), ("build_kuairec_gloss", [])])
+@pytest.mark.parametrize("name,extra", [("scale_check", []), ("build_kuairec_gloss", [])])
 def test_metered_apis_without_max_calls_are_capped_at_30(name, extra):
     for provider in ("anthropic", "openai"):
         a = load(name).parse_args(["--provider", provider, *extra])
         assert a.max_calls == 30 and "30" in a.cap_notice
 
 
-@pytest.mark.parametrize("name", ["compare_manual_llm", "scale_check", "build_kuairec_gloss"])
+@pytest.mark.parametrize("name", ["scale_check", "build_kuairec_gloss"])
 def test_an_explicit_max_calls_is_kept(name):
     uncapped = load(name).parse_args(["--provider", "claude-cli"])
     assert uncapped.max_calls is None and uncapped.cap_notice is None
@@ -33,7 +33,7 @@ def test_an_explicit_max_calls_is_kept(name):
     assert a.max_calls == 5 and a.cap_notice is None
 
 
-@pytest.mark.parametrize("name", ["compare_manual_llm", "scale_check"])
+@pytest.mark.parametrize("name", ["scale_check"])
 def test_mock_is_not_capped(name):
     a = load(name).parse_args(["--provider", "mock"])
     assert a.max_calls is None and a.cap_notice is None

@@ -45,6 +45,5 @@ residual exposure for reduced or excluded categories. Retention is reported sepa
 These are descriptive measurements added after the benchmark, not new trials or a new pass rule.
 
 With authorized access to the original run directory, pass it as the sole argument to also verify
-the input hashes and reconstruct every membership bit. The old five-condition, parser, and
-held-out relevance measurements remain separate under study/. They are not measurements of Opus
-on the six tasks.
+the input hashes and reconstruct every membership bit. The separate held-out ranking evaluation
+has its own [receipt](../opus-heldout/receipt.json).

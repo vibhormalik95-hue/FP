@@ -1,6 +1,6 @@
 """Concurrent load on a running server (manual route and reads; no model calls except --propose-lock).
 
-    python scripts/load_test.py --url http://127.0.0.1:8992 --threads 24 --rounds 40 --out runs/load.json
+    python scripts/load_test.py --url http://127.0.0.1:8995 --threads 24 --rounds 40 --out runs/load.json
 
 Each worker takes its own users (no two workers share a user) and repeats: read the state, read two Full Feed pages,
 make a manual draft (category boost, place an item from rank 40 at #2, a title-only item at #6), Apply, check Apply =

@@ -14,6 +14,4 @@ SASRec research reference: Wang-Cheng Kang and Julian McAuley, Self-Attentive Se
 
 Llama 3.1 model weights (used by the frozen Experiment 1 Llama arm, and optionally by the app through Ollama) are downloaded separately and remain subject to Meta's Llama 3.1 Community License. They are not included. Hosted language models (Claude, OpenAI) are used under their providers' terms and are not included. React, Vite, FastAPI, PyTorch, NumPy, SciPy and other dependencies retain their upstream licenses. The built page in `web/dist/` includes React, react-dom and scheduler (MIT); their notice is in `notices/THIRD-PARTY-WEB.md`.
 
-The app makes no video and stores no files. A new item that a person adds is a title and a description only; it stays in the demo catalogue of the running server, separate from the KuaiRec data and the study results.
-
 This package is supplied for academic review. No open-source license for the project's original code has been selected on the author's behalf. Third-party license notices remain applicable to their respective materials; a public code-release license is a separate author/institution decision.
